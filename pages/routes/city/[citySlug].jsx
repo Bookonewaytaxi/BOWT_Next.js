@@ -34,6 +34,16 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   const citySlug = String(params?.citySlug || '');
   if (!citySlug) return { notFound: true, revalidate: 300 };
+
+  // Legacy city URLs are superseded by the managed canonical city landing
+  // pages. Preserve visitors and link equity with a permanent redirect.
+  return {
+    redirect: {
+      destination: `/routes/${encodeURIComponent(citySlug)}-taxi-service`,
+      permanent: true,
+    },
+  };
+
   try {
     const { data: candidates, error } = await supabase
       .from('routes')
