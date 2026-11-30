@@ -112,6 +112,21 @@ export async function getStaticProps({ params }) {
   let route;
   try {
     route = await getRouteBySlug(slug);
+
+    // Legacy route URLs in the supplied Search Console export omit the
+    // current "-taxi" suffix. Redirect only when the matching active route
+    // exists, so no valid route is deleted or sent to an unrelated page.
+    if (!route && !slug.endsWith('-taxi')) {
+      const legacyTarget = await getRouteBySlug(`${slug}-taxi`);
+      if (legacyTarget?.slug) {
+        return {
+          redirect: {
+            destination: `/routes/${legacyTarget.slug}`,
+            permanent: true,
+          },
+        };
+      }
+    }
   } catch (err) {
     console.error(`[getStaticProps] Unexpected error loading route "${slug}":`, err);
     throw err;
