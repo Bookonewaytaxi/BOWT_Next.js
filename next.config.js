@@ -19,6 +19,14 @@ const nextConfig = {
       { source: '/vehicle-selection', destination: '/booking/vehicle-selection', permanent: true },
       { source: '/confirmation', destination: '/booking/confirm', permanent: true },
       { source: '/admin/routes/new', destination: '/admin/routes/create', permanent: true },
+      // Retired public paths from the previous site structure.
+      { source: '/outstation-taxi', destination: '/services', permanent: true },
+      { source: '/corporate-travel', destination: '/contact', permanent: true },
+      { source: '/airport-transfer', destination: '/airports', permanent: true },
+      { source: '/popular-routes', destination: '/routes', permanent: true },
+      { source: '/faqs', destination: '/contact', permanent: true },
+      { source: '/fleet', destination: '/services', permanent: true },
+      { source: '/city/chennai', destination: '/routes', permanent: true },
     ];
   },
 };
