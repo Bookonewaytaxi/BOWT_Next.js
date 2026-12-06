@@ -5,6 +5,12 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/common/WhatsAppButton';
 
+// This route has nested /airports/[slug] pages; render the index on the
+// server so the adapter does not need both an airports.html file and folder.
+export async function getServerSideProps() {
+  return { props: {} };
+}
+
 export default function AirportsIndexPage() {
   const title = 'Airport Taxi Services | One Way Airport Pickup & Drop';
   const description = 'Explore airport taxi pickup and drop services across Gujarat and major Indian cities. Request airport-specific fares and availability on WhatsApp.';
